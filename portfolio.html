@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohd Ibrahim — ML & Data Science</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #101010;
+      --surface2: #161616;
+      --border: #202020;
+      --border2: #2a2a2a;
+      --accent: #c8f560;
+      --accent-dim: rgba(200,245,96,0.10);
+      --accent2: #5c8aff;
+      --text: #efefef;
+      --muted: #5a5a5a;
+      --muted2: #888;
+      --dim: #2e2e2e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 52px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 40px; }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+
+    .nav-links a {
+      color: var(--muted2);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 11px;
+      padding: 8px 20px;
+      background: var(--accent);
+      color: #080808;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover { background: #b5e040; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      align-items: end;
+      padding: 120px 52px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,245,96,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      bottom: -30px; left: -10px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(130px, 22vw, 320px);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px #161616;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.1s;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(58px, 8vw, 110px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.25s;
+    }
+
+    .hero-name .line2 { color: var(--accent); display: block; }
+
+    .hero-desc {
+      max-width: 520px;
+      color: var(--muted2);
+      font-size: 13px;
+      line-height: 1.85;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.55s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s;
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #080808;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #b5e040;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200,245,96,0.18);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border2);
+      color: var(--muted2);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* STATS CARD */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.7s;
+    }
+
+    .stats-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px;
+    }
+
+    .stat-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-item:first-child { padding-top: 0; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 28px;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* SECTIONS */
+    section { padding: 110px 52px; border-top: 1px solid var(--border); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 64px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted2);
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .about-text strong { color: var(--text); font-weight: 400; }
+
+    .about-info { border: 1px solid var(--border); overflow: hidden; }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      transition: background 0.2s;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row:hover { background: var(--surface); }
+    .info-label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px; }
+    .info-value { color: var(--text); }
+    .info-accent { color: var(--accent); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .project-card {
+      background: var(--bg);
+      padding: 40px;
+      position: relative;
+      transition: background 0.25s;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover { background: var(--surface); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card:hover .project-arrow { opacity: 1; transform: translate(0,0); }
+    .project-card:hover .project-num { color: var(--accent); }
+
+    .project-image-placeholder {
+      width: 100%;
+      height: 170px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(255,255,255,0.015) 12px, rgba(255,255,255,0.015) 24px);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .project-num {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+
+    .project-metric {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 3px 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 9px;
+      padding: 4px 10px;
+      border: 1px solid var(--dim);
+      color: var(--muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .tag-accent {
+      border-color: rgba(200,245,96,0.22);
+      color: var(--accent);
+    }
+
+    .project-arrow {
+      position: absolute;
+      top: 40px; right: 40px;
+      font-size: 18px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translate(-6px, 6px);
+      transition: all 0.25s;
+    }
+
+    /* SKILLS */
+    .skills-container { border: 1px solid var(--border); }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .skill-group:last-child { border-bottom: none; }
+    .skill-group:hover { background: var(--surface); }
+
+    .skill-group-title {
+      padding: 28px 32px;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .skill-pills {
+      padding: 22px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .skill-pill {
+      font-size: 11px;
+      padding: 6px 14px;
+      border: 1px solid var(--border2);
+      color: var(--muted2);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* EXPERIENCE */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 60px;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .exp-item:hover::before { width: 100%; }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+
+    .exp-meta { color: var(--muted2); font-size: 12px; padding-top: 4px; }
+
+    .exp-org {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .exp-date { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .exp-location { font-size: 11px; color: var(--dim); }
+
+    .exp-current {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .exp-current-dot {
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .exp-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .exp-bullets li {
+      font-size: 12px;
+      color: var(--muted2);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .exp-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+
+    .contact-heading span { color: var(--accent); }
+    .contact-subtext { font-size: 12px; color: var(--muted2); line-height: 1.8; max-width: 360px; }
+
+    .contact-links { display: flex; flex-direction: column; }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .contact-link:first-child { border-top: 1px solid var(--border); }
+    .contact-link:hover { color: var(--accent); padding-left: 8px; }
+
+    .contact-link-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 3px; }
+    .contact-link-value { font-size: 12px; }
+
+    .contact-link-arrow { font-size: 20px; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+    .contact-link:hover .contact-link-arrow { transform: translate(4px, -4px); color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 52px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* MOBILE */
+    @media (max-width: 960px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+      .hero-right { display: none; }
+      section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skill-group { grid-template-columns: 1fr; }
+      .skill-group-title { border-right: none; border-bottom: 1px solid var(--border); padding: 18px 24px 14px; }
+      .skill-pills { padding: 14px 24px 22px; }
+      .exp-item { grid-template-columns: 1fr; gap: 20px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">MI</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="hero-watermark">ML</div>
+    <div class="hero-left">
+      <div class="hero-eyebrow">ML Engineer · Data Scientist</div>
+      <h1 class="hero-name">
+        Mohd<br>
+        <span class="line2">Ibrahim</span>
+      </h1>
+      <p class="hero-desc">
+        CS undergrad at IIIT Dharwad building ML systems end-to-end —
+        from messy raw data to models that hold up in the real world.
+        I care as much about understanding the data as I do about
+        the model sitting on top of it.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stats-card">
+        <div class="stat-item">
+          <div class="stat-num">11+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0.989</div>
+          <div class="stat-label">Best ROC-AUC</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Internships</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2027</div>
+          <div class="stat-label">Graduating</div>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Opportunities
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-title reveal">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm not looking for a role where I hand off a model and call it done. I want to be close enough to the problem that I understand <strong>why the data looks the way it does</strong>, what the business actually needs, and where the model is likely to break in the real world.</p>
+        <p>Most of my projects have been self-driven — fraud detection, credit scoring, churn prediction, ETL pipelines — and the pattern I've noticed is that <strong>the interesting work always happens before and after the model.</strong> The messy data, the weird edge cases, the dashboard that a loan officer actually uses. That's the part I enjoy.</p>
+        <p>I'm drawn to fintech and analytics-heavy domains, but what matters more is whether the team thinks rigorously and the problem has real stakes. I'm at a stage where I want to be surrounded by people I can learn from while contributing meaningfully from day one.</p>
+      </div>
+      <div class="about-info reveal">
+        <div class="info-row"><span class="info-label">Institution</span><span class="info-value">IIIT Dharwad</span></div>
+        <div class="info-row"><span class="info-label">Degree</span><span class="info-value">B.Tech Computer Science</span></div>
+        <div class="info-row"><span class="info-label">Batch</span><span class="info-value">2023 – 2027</span></div>
+        <div class="info-row"><span class="info-label">Focus</span><span class="info-value">ML · DS · NLP</span></div>
+        <div class="info-row"><span class="info-label">Class X</span><span class="info-value">90% — CBSE</span></div>
+        <div class="info-row"><span class="info-label">Class XII</span><span class="info-value">86% — CBSE</span></div>
+        <div class="info-row"><span class="info-label">Location</span><span class="info-value">Dharwad, Karnataka</span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-value info-accent">Open to Opportunities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label reveal">Work</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">001</div>
+        <div class="project-metric">ROC-AUC 0.989 · F1 0.959 · MCC 0.708</div>
+        <h3 class="project-name">AgroCredit Intelligence System</h3>
+        <p class="project-desc">The core question was whether satellite imagery could replace physical farm visits for credit scoring — something that genuinely matters for rural Karnataka. Raw NDVI, EVI, and NDWI indices were pulled from Sentinel-2 and Landsat bands, with a custom feature engineering layer built on top of KGIS's WFS API, expanding the feature space from 32 to 52 domain-driven signals. Training five models on 2,000 farm records at a 9.9:1 class imbalance made stratified CV and MCC unavoidable to get right. The final XGBoost pipeline hit ROC-AUC 0.989. A 6-tab offline dashboard outputs a 300–900 CIBIL-style score — built so a loan officer can use it in the field with no internet required.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">XGBoost</span><span class="tag tag-accent">LightGBM</span><span class="tag">Sentinel-2</span><span class="tag">Landsat</span><span class="tag">Scikit-learn</span><span class="tag">Geospatial ML</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">002</div>
+        <div class="project-metric">F1 0.8 · +20% over regex baseline</div>
+        <h3 class="project-name">Invoice OCR & Extraction System</h3>
+        <p class="project-desc">The goal was to see how far structured extraction from scanned documents could go without relying on a large LLM. A CRF was trained on the SROIE 2019 dataset (973 annotated receipts) with 35+ hand-engineered features — token position, relative coordinates, font-size signals, proximity to keywords. Significant time went into the OpenCV preprocessing layer before any modelling: deskewing warped scans, adaptive thresholding for bad lighting, denoising. The CRF beat a regex baseline by 20% on F1. The whole system was wrapped in a Streamlit app — drop in a folder of invoices, get a clean Excel export, no technical knowledge needed.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Tesseract OCR</span><span class="tag tag-accent">CRF</span><span class="tag">OpenCV</span><span class="tag">Streamlit</span><span class="tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">003</div>
+        <h3 class="project-name">Credit Card Fraud Detector</h3>
+        <p class="project-desc">The class imbalance problem is what makes fraud detection interesting — only 0.17% of transactions are fraudulent, meaning a model that always predicts "not fraud" looks 99.8% accurate. The focus was on actually solving that. SMOTE, class weights, and cost-sensitive learning were all tested, with evaluation shifted entirely to the precision-recall curve rather than accuracy. Threshold tuning got significant attention — in fraud detection, the cost of a false negative is fundamentally different from a false positive, and that asymmetry needs to be baked into model selection, not treated as an afterthought.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Imbalanced Data</span><span class="tag tag-accent">SMOTE</span><span class="tag">Scikit-learn</span><span class="tag">Feature Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">004</div>
+        <h3 class="project-name">Customer Churn Intelligence System</h3>
+        <p class="project-desc">Built on bank customer data, this project started from the belief that feature engineering matters more than model choice in churn prediction. Time went into identifying what signals actually predict someone leaving — account tenure, number of products held, activity levels, credit score, geography — rather than feeding everything raw into XGBoost. SHAP was used to explain individual predictions, making the output actionable rather than just a score. The goal was something a retention team could actually use: here's who's at risk, and here's the specific reason why.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">XGBoost</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Classification</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">005</div>
+        <h3 class="project-name">LLM for Hindi</h3>
+        <p class="project-desc">A complete end-to-end pipeline for fine-tuning a causal language model on Hindi — built as a mini project at IIIT Dharwad. The base model is Qwen2.5-3B-Instruct, fine-tuned using QLoRA (4-bit NF4 quantisation + LoRA rank 16) on ~45,000 mixed samples: plain Hindi sentences from Wikipedia and POS-enriched structured samples from the Hindi Dependency Treebank (HDTB). The pipeline has five stages: POS tagging via Stanza on the UD 17-tag tagset, morphological parsing following Paninian grammar conventions (gender, number, case, tense, aspect, mood), three POS representation schemes (one-hot, learnable 64-dim embedding, and a 27-dimensional morphological feature vector), training data preparation with an 80/20 plain-to-structured mix, and QLoRA fine-tuning via SFTTrainer. The 80/20 mix was intentional — early runs with POS-only data caused the model to output tag sequences instead of fluent Hindi. The fine-tuned model achieves perplexity 2.70, training loss 0.994, and a Hindi character ratio of 97.9%, running within a 16GB VRAM budget on a single consumer GPU.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Transformers</span><span class="tag tag-accent">Fine-tuning</span><span class="tag">HuggingFace</span><span class="tag">NLP</span><span class="tag">Hindi</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">006</div>
+        <h3 class="project-name">Finance Classifier</h3>
+        <p class="project-desc">Classification in finance is interesting because interpretability isn't optional — it's a requirement. Finance data is messy in specific ways: skewed distributions, correlated features, and the persistent question of whether a feature is genuinely predictive or just a proxy for something else. The full pipeline was built from scratch: feature selection using mutual information and correlation analysis, training across multiple algorithms, and evaluating not just by accuracy but by whether the model's reasoning held up against domain logic. That last step — sanity-checking predictions against financial intuition — has become a standard part of the process across all projects.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Classification</span><span class="tag">Scikit-learn</span><span class="tag">Python</span><span class="tag">Finance</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">007</div>
+        <h3 class="project-name">Data Cleaning Pipeline</h3>
+        <p class="project-desc">This came out of frustration with writing the same cleaning code from scratch at the start of every project. The idea was a configurable, reusable pipeline covering the full cleaning workflow — missing value imputation with multiple strategies, outlier detection via IQR and Z-score, automatic type inference, column name standardisation, and a before/after quality report. The priority was making it config-driven: point it at any CSV, tune it without touching the code. Handles 18,000+ records in under 4 seconds and scales to 500K rows in under 2 minutes.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Pandas</span><span class="tag">NumPy</span><span class="tag">Python</span><span class="tag">Data Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">008</div>
+        <h3 class="project-name">ETL Pipeline</h3>
+        <p class="project-desc">Designed end-to-end for an e-commerce scenario — pulling from four sources (Shopify API, MySQL, Google Sheets, CSV exports), transforming through a unified Python + Pandas + dbt layer, and loading into Snowflake for Power BI dashboards. The details that mattered most: incremental loading by timestamp so there's no full re-run every night, a dbt test layer that catches bad data before it reaches the warehouse, and Apache Airflow scheduling everything at 2 AM with Slack alerts on failure. 2.3M records per day, 14-minute end-to-end runtime, 99.7% uptime over 30 days.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">ETL</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Data Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">009</div>
+        <h3 class="project-name">Salary Intelligence</h3>
+        <p class="project-desc">32,672 job postings across 10 countries and 8 role categories were scraped and analysed — data analysts, data scientists, ML engineers, data engineers, and more. The core questions: which skills show up in the highest-paying roles, how large is the remote premium, and how much does geography actually move the needle. The findings were striking — Senior Data Scientists median at $155K, SQL and Python appear in over 70% of postings regardless of seniority, and the US pays 40% more than the next highest country. The full dashboard was built in Tableau and Matplotlib.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">EDA</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Pandas</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">010</div>
+        <h3 class="project-name">Sales Analysis</h3>
+        <p class="project-desc">This spans two datasets that each surfaced something different. For a bike sales dataset (1,000 customers, 3 regions), the finding that stood out was how strongly commute distance predicted purchase intent — short-commute customers converted at nearly double the rate of long-commute ones. For a coffee sales dataset (4 years, 3 countries), monthly revenue trends were mapped by bean variety and a $10K+ growth gap in the UK market emerged that wasn't visible in the summary numbers. Both sharpened thinking around segmentation — not just splitting by demographics but finding the cut that actually changes the story.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Power BI</span><span class="tag">Tableau</span><span class="tag">SQL</span><span class="tag">Analytics</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-arrow">↗</span>
+        
+        <div class="project-num">011</div>
+        <h3 class="project-name">Kultur — Student Community Platform</h3>
+        <p class="project-desc">This started from a real gap noticed on campus — students had genuine concerns and questions but nowhere safe to voice them. Existing platforms were either too public or not campus-specific. The process began with user research: talking to students, mapping where conversations were actually happening (WhatsApp groups, corridor conversations), and identifying what made people hold back. From there the core flows were designed — anonymous posting, threaded replies, moderation that doesn't compromise anonymity — and a full prototype was built in Figma. The idea was then taken to Yuva Udhyami 2026 with a business pitch: why this scales, how trust is built, and what monetisation could look like.</p>
+        <div class="project-tags">
+          <span class="tag tag-accent">Product Design</span><span class="tag">Figma</span><span class="tag">UX Research</span><span class="tag">Startup</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label reveal">Toolkit</div>
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="skills-container reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">ML / AI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Scikit-learn</span>
+          <span class="skill-pill">XGBoost</span>
+          <span class="skill-pill">LightGBM</span>
+          <span class="skill-pill">Transformers</span>
+          <span class="skill-pill">NLP</span>
+          <span class="skill-pill">OCR</span>
+          <span class="skill-pill">Feature Engineering</span>
+          <span class="skill-pill">Geospatial ML</span>
+          <span class="skill-pill">Imbalanced Data</span>
+          <span class="skill-pill">Hyperparameter Tuning</span>
+          <span class="skill-pill">Cross-Validation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Data & Viz</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">Seaborn</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Tableau</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Streamlit</span>
+          <span class="skill-pill">MongoDB</span>
+          <span class="skill-pill">Jupyter</span>
+          <span class="skill-pill">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label reveal">Career</div>
+    <h2 class="section-title reveal">Experience</h2>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-org">Tech Mahindra</div>
+        <div class="exp-date">May 2026 – Present</div>
+        <div class="exp-location">Remote</div>
+        <div class="exp-current"><span class="exp-current-dot"></span>Current</div>
+      </div>
+      <div>
+        <h3 class="exp-title">ML Intern</h3>
+        <ul class="exp-bullets">
+          <li>Working on machine learning projects within Tech Mahindra's engineering teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-org">Samaq Group</div>
+        <div class="exp-date">Jan 2026 – May 2026</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div>
+        <h3 class="exp-title">Market Research Analyst</h3>
+        <ul class="exp-bullets">
+          <li>Conducted market research and analysis to support business strategy and decision-making.</li>
+          <li>Synthesized data from multiple sources to produce actionable insights and reports.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-org">MastersBuddy</div>
+        <div class="exp-date">May 2024 – July 2024</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div>
+        <h3 class="exp-title">Business Development Intern</h3>
+        <ul class="exp-bullets">
+          <li>Supported business development initiatives and client outreach efforts.</li>
+          <li>Assisted in identifying growth opportunities and building partner relationships.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-org">Pawzz Foundation</div>
+        <div class="exp-date">May 2024 – July 2024</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div>
+        <h3 class="exp-title">Fundraising & Sales Intern</h3>
+        <ul class="exp-bullets">
+          <li>Contributed to fundraising by engaging potential donors and supporting outreach campaigns.</li>
+          <li>Generated funds through persuasive communication and campaign participation.</li>
+          <li>Managed donor interactions with timely follow-ups and sustained engagement.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label reveal">Let's Talk</div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2 class="contact-heading">Let's<br><span>work</span><br>together.</h2>
+        <p class="contact-subtext" style="margin-top:28px;">
+          Actively looking for internships and roles in ML, data science, and analytics.
+          If you're working on something interesting, I'd love to hear about it.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="contact-links">
+          <a href="mailto:mohammedibrahim5002@gmail.com" class="contact-link">
+            <div><div class="contact-link-label">Email</div><div class="contact-link-value">mohammedibrahim5002@gmail.com</div></div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://github.com/mohammedibrahim5002" class="contact-link" target="_blank" rel="noopener">
+            <div><div class="contact-link-label">GitHub</div><div class="contact-link-value">github.com/mohammedibrahim5002</div></div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/sorces/" class="contact-link" target="_blank" rel="noopener">
+            <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">linkedin.com/in/sorces</div></div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="tel:+918953967997" class="contact-link">
+            <div><div class="contact-link-label">Phone</div><div class="contact-link-value">+91 89539 67997</div></div>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Mohd Ibrahim</span>
+    <span>
+      <a href="https://github.com/mohammedibrahim5002" target="_blank">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/sorces/" target="_blank">LinkedIn</a>
+    </span>
+    <span>IIIT Dharwad · Batch of 2027</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 70);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll with nav offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const navHeight = document.querySelector('nav').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === '#' + current;
+        link.style.color = isActive ? 'var(--accent)' : '';
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
